@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Hiba turns 21! ✨</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        :root {
+            --pink: #ff3385;
+            --gold: #D4AF37;
+            --light-gold: #F9E27E;
+            --soft-pink: #fff0f5;
+            --white: #ffffff;
+        }
+
+        body { 
+            margin: 0;
+            padding: 0;
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(180deg, #f4a460, #ffb6c1 50%, #ffb3cb 100%);
+            background-attachment: fixed;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+            cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 24 24' fill='%23ff3385'><path d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z'/></svg>"), auto;
+        }
+
+        /* Sparkle Trail Styling */
+        .trail {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            font-size: 1.2rem;
+            animation: fadeOut 0.8s forwards;
+        }
+
+        @keyframes fadeOut {
+            from { opacity: 1; transform: scale(1); }
+            to { opacity: 0; transform: scale(0.5) translateY(20px); }
+        }
+
+        /* Falling Items */
+        .falling-item {
+            position: fixed;
+            top: -10vh;
+            pointer-events: none;
+            z-index: 9999;
+            animation: fall linear forwards;
+            text-shadow: 0 0 8px rgba(255, 215, 0, 0.8);
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+        }
+
+        /* Main Card - Cohesive & Clean */
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(15px);
+            padding: 40px 30px;
+            border-radius: 40px;
+            box-shadow: 0 25px 50px rgba(255, 51, 133, 0.15);
+            text-align: center;
+            max-width: 380px;
+            width: 88%;
+            position: relative;
+            z-index: 10;
+            border: 2px solid var(--gold);
+            animation: float 5s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .gold-shimmer {
+            background: linear-gradient(to right, #BF953F, #FCF6BA, #B38728, #FBF5B7, #AA771C);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: bold;
+            animation: shimmer 3s infinite linear;
+            background-size: 200% auto;
+        }
+
+        @keyframes shimmer {
+            to { background-position: 200% center; }
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5rem;
+            color: var(--pink);
+            margin: 10px 0 20px 0;
+            line-height: 1;
+        }
+
+        /* Cohesive Sectioning */
+        .card-section {
+            background: var(--soft-pink);
+            border-radius: 25px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+
+        /* Countdown Sub-style */
+        #countdown {
+            background: linear-gradient(135deg, #D4AF37, #ffb6c1);
+            color: var(--white);
+            padding: 12px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+            display: inline-block;
+            width: 80%;
+            border: 1px solid var(--pink);
+        }
+
+        #days-text { font-size: 2rem; font-weight: bold; display: block; line-height: 1.2; }
+        .countdown-label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 2px; opacity: 0.9; }
+
+        .info-item { 
+            display: block; 
+            margin: 10px 0; 
+            font-size: 1.1rem; 
+            color: var(--pink); 
+            font-weight: 500;
+        }
+
+        /* Form Styling Cohesion */
+        .form-group {
+            margin-top: 25px;
+            text-align: left;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 16px;
+            margin-bottom: 12px;
+            border: 1.5px solid #ffb3d9;
+            border-radius: 18px;
+            background: var(--white);
+            font-family: 'Montserrat', sans-serif;
+            box-sizing: border-box;
+            font-size: 1rem;
+            color: var(--pink);
+            transition: all 0.3s ease;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--pink);
+            box-shadow: 0 0 10px rgba(255, 51, 133, 0.3);
+        }
+
+        button {
+            background: linear-gradient(135deg, #D4AF37, #FFD700, #B8860B);
+            color: white;
+            border: none;
+            padding: 18px;
+            width: 100%;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-top: 10px;
+            box-shadow: 0 10px 20px rgba(212, 175, 55, 0.3);
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: transform 0.2s ease;
+        }
+
+        button:active { transform: scale(0.98); }
+
+        #success {
+            display: none;
+            padding: 40px 20px;
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.8rem;
+            color: var(--pink);
+            line-height: 1.2;
+        }
+
+        .bow-emoji { font-size: 3rem; margin-bottom: 10px; display: inline-block; filter: drop-shadow(0 0 5px var(--gold)); }
+    </style>
+</head>
+<body>
+
+<div id="falling-layer"></div>
+
+<div class="card">
+    <div class="bow-emoji">🎀</div>
+    <h1 class="gold-shimmer">Hiba turns 21</h1>
+    
+    <div id="countdown">
+        <span id="days-text">00</span>
+        <span class="countdown-label">Days to go ✨</span>
+    </div>
+    
+    <div class="card-section">
+        <span class="info-item">📅 <span class="gold-shimmer">21st March 2026</span></span>
+        <span class="info-item">📍 Lane 7, Manchester</span>
+        <span class="info-item">🕒 3:00 PM</span>
+    </div>
+
+    <form id="rsvpForm" class="form-group">
+        <input type="text" name="name" placeholder="Your Name" required>
+        
+        <select name="attend" required>
+            <option value="" disabled selected>Are you coming?...</option>
+            <option value="yes">HELL YEAH! 😏💕</option>
+            <option value="no">No(Shame on🔥🔥🔥🔥🔥)</option>
+        </select>
+
+        <button type="submit">Submit RSVP 💌</button>
+    </form>
+
+    <div id="success">
+        Thank you, see you soon!🎉
+    </div>
+</div>
+
+<script>
+    // --- DAYS ONLY COUNTDOWN ---
+    const targetDate = new Date("March 21, 2026 15:00:00").getTime();
+    function updateCountdown() {
+        const now = new Date().getTime();
+        const diff = targetDate - now;
+        const d = Math.max(0, Math.floor(diff / (1000 * 60 * 60 * 24)));
+        document.getElementById("days-text").innerText = d;
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // --- FALLING SPARKLES ---
+    const layer = document.getElementById('falling-layer');
+    const shapes = ['⭑','✨', '✦','💖','⭐','✫','🟡','🍰'];
+    function createFallingItem() {
+        const item = document.createElement('div');
+        item.className = 'falling-item';
+        item.innerHTML = shapes[Math.floor(Math.random() * shapes.length)];
+        item.style.color = ['#D4AF37', '#ffffff', '#ff3385'][Math.floor(Math.random()*3)];
+        item.style.left = Math.random() * 100 + 'vw';
+        item.style.fontSize = (Math.random() * 20 + 10) + 'px';
+        const duration = Math.random() * 3 + 4; 
+        item.style.animationDuration = duration + 's';
+        layer.appendChild(item);
+        setTimeout(() => { item.remove(); }, duration * 1000);
+    }
+    setInterval(createFallingItem, 150);
+
+    // --- SPARKLE TRAIL ---
+    const trailItems = ['✨', '💖', '✦'];
+    const handleMove = (e) => {
+        const x = e.type.includes('touch') ? e.touches[0].clientX : e.clientX;
+        const y = e.type.includes('touch') ? e.touches[0].clientY : e.clientY;
+        
+        const span = document.createElement('span');
+        span.className = 'trail';
+        span.style.left = x + 'px';
+        span.style.top = y + 'px';
+        span.style.color = Math.random() > 0.5 ? '#D4AF37' : '#ff3385';
+        span.innerHTML = trailItems[Math.floor(Math.random() * trailItems.length)];
+        document.body.appendChild(span);
+        setTimeout(() => span.remove(), 800);
+    };
+    window.addEventListener('mousemove', handleMove);
+    window.addEventListener('touchmove', handleMove);
+
+    // --- CONFETTI EXPLOSION & RSVP ---
+    document.getElementById('rsvpForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const formData = new FormData(this);
+        
+        fetch('https://formspree.io/f/mgonobze', {
+            method: 'POST',
+            body: formData,
+            headers: { 'Accept': 'application/json' }
+        }).then(response => {
+            if (response.ok) {
+                confetti({
+                    particleCount: 150,
+                    spread: 70,
+                    origin: { y: 0.6 },
+                    colors: ['#ff3385', '#D4AF37', '#ffffff']
+                });
+                document.getElementById('rsvpForm').style.display = 'none';
+                document.getElementById('countdown').style.display = 'none';
+                document.querySelector('.card-section').style.display = 'none';
+                document.querySelector('.bow-emoji').innerHTML = '🎉';
+                document.getElementById('success').style.display = 'block';
+            }
+        });
+    });
+</script>
+
+</body>
+</html>
